@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#20404F">
+<title>نسايم الحويطي — ألاحظ ما يفوت الآخرين، وأحوّله إلى فرصة</title>
+<meta name="description" content="تجربة تعريفية تفاعلية لنسايم الحويطي تجمع بين التقنية والإبداع وفهم تجربة العميل.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="نسايم الحويطي | التقنية والإبداع وتجربة العميل">
+<meta property="og:description" content="تعرّفوا إلى طريقة تفكيري وتجربتي من خلال رحلة تفاعلية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#20404F; --ink-2:#2C5F70; --paper:#F3FCFC; --paper-2:#EFE8DB; --card:#FFFDF9;
+  --rose:#9FD6D9; --rose-d:#1E6670; --sand:#D8C7A3; --line:rgba(18,63,78,.16);
+  --m1:#B8433B; --m2:#D7743F; --m3:#D9A23A; --m4:#7BA55A; --m5:#3E8E72;
+  --radius:18px; --shadow:0 10px 30px rgba(18,63,78,.08);
+  --display:"Alexandria","Tajawal","Segoe UI",Tahoma,sans-serif;
+  --body:"Tajawal","Alexandria","Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.95;overflow-x:hidden}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:3px solid var(--rose-d);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1100px,100% - 40px);margin-inline:auto}
+section{padding:clamp(56px,9vw,110px) 0;position:relative}
+.eyebrow{display:inline-block;font-size:.8rem;letter-spacing:.02em;font-weight:600;color:var(--rose-d);background:rgba(159,214,217,.35);padding:2px 14px;border-radius:99px;margin-bottom:14px}
+.display{font-family:var(--display);font-weight:700;line-height:1.35;color:var(--ink)}
+.big{font-size:clamp(2.2rem,6.4vw,4.4rem)}
+.h2{font-size:clamp(1.9rem,4.6vw,3.2rem)}
+.lead{font-size:1.12rem;color:var(--ink-2);max-width:42em}
+.js-only{display:none}
+.js .js-only{display:block}
+.js .no-js-only{display:none}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(248,245,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px}
+.brand{font-family:var(--display);font-weight:700;font-size:1.25rem;text-decoration:none;white-space:nowrap}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{font-size:.88rem;text-decoration:none;padding:6px 12px;border-radius:99px;white-space:nowrap;color:var(--ink-2)}
+.links a:hover{background:var(--paper-2);color:var(--ink)}
+
+/* ---------- hero ---------- */
+.hero{padding-top:clamp(40px,7vw,90px);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:center}
+.hero h1{margin:6px 0 22px}
+.hero h1 em{font-style:normal;color:var(--rose-d);position:relative;white-space:nowrap}
+.hero p.lead{margin-bottom:28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:600;font-size:1rem;text-decoration:none;padding:12px 24px;border-radius:99px;border:2px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer;transition:background .2s,color .2s,transform .2s;line-height:1.4}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary:hover{background:var(--ink-2)}
+.btn:not(.primary):hover{background:var(--paper-2)}
+.hero-art{width:100%;height:auto;display:block}
+.hero-art .pulse{transform-origin:center;transform-box:fill-box}
+@media (prefers-reduced-motion:no-preference){
+  .hero-art .pulse{animation:pulse 2.6s ease-in-out infinite}
+  .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+  .rise.d1{animation-delay:.1s}.rise.d2{animation-delay:.2s}.rise.d3{animation-delay:.3s}
+}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.55}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ---------- who ---------- */
+#who{background:var(--paper-2)}
+.who-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,5vw,64px);align-items:start}
+.who-title{position:relative}
+.who-title .q{font-family:var(--display);font-size:clamp(7rem,20vw,15rem);line-height:.8;color:var(--rose);opacity:.55;position:absolute;inset-inline-end:-10px;top:-20px;pointer-events:none;user-select:none}
+.who-title h2{position:relative;font-size:clamp(3.4rem,10vw,7rem);line-height:1.15}
+.who-title p{position:relative;margin-top:14px;color:var(--ink-2);font-weight:500}
+.who-text p{margin-bottom:18px}
+.who-text strong{font-weight:600;background:linear-gradient(transparent 62%,rgba(159,214,217,.6) 62%)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;line-height:1.5;font-size:.95rem;box-shadow:var(--shadow)}
+.chip b{display:block;font-size:1.35rem;font-family:var(--display);color:var(--rose-d)}
+
+/* ---------- way (cards) ---------- */
+.sec-head{margin-bottom:34px}
+.sec-head .lead{margin-top:10px}
+.way-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 26px;margin-bottom:14px}
+.way-item h3{font-size:1.3rem;margin-bottom:4px}
+.way-body .blk{margin-top:12px;padding-inline-start:14px;border-inline-start:4px solid var(--sand)}
+.way-body .blk.ex{border-color:var(--rose)}
+.way-body .blk.cx{border-color:var(--ink-2)}
+.way-body .k{display:block;font-size:.8rem;font-weight:700;letter-spacing:.02em;color:var(--ink-2);margin-bottom:2px}
+.way-grid{display:none}
+.js .way-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;align-items:start}
+.js .way-item-list{display:none}
+.way-card{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"num t tog" "ico d d";gap:6px 14px;align-items:center;width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:20px 22px;transition:border-color .2s,box-shadow .25s,transform .2s;position:relative}
+.way-card:hover{border-color:var(--ink-2);transform:translateY(-2px);box-shadow:var(--shadow)}
+.way-card:focus-visible{outline:3px solid var(--rose-d);outline-offset:3px}
+.way-card .num{grid-area:num;font-family:var(--display);font-size:2.2rem;line-height:1;color:var(--rose-d)}
+.way-card .t{grid-area:t;font-weight:700;font-size:1.22rem;line-height:1.5}
+.way-card .ico{grid-area:ico;width:44px;height:44px;color:var(--ink-2)}
+.way-card .ico svg{width:100%;height:100%}
+.way-card .d{grid-area:d;color:var(--ink-2);font-size:.98rem;line-height:1.7}
+.way-card .tog{grid-area:tog;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ink);position:relative;transition:background .2s,transform .3s}
+.way-card .tog::before,.way-card .tog::after{content:"";position:absolute;inset:0;margin:auto;width:14px;height:2px;background:var(--ink);transition:transform .3s,background .2s}
+.way-card .tog::after{transform:rotate(90deg)}
+.way-cell.open .way-card{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.way-cell.open .way-card .t{color:#fff}
+.way-cell.open .way-card .d,.way-cell.open .way-card .ico{color:#d8e6ea}
+.way-cell.open .way-card .num{color:var(--rose)}
+.way-cell.open .way-card .tog{background:var(--rose);border-color:var(--rose)}
+.way-cell.open .way-card .tog::after{transform:rotate(0)}
+.way-cell.open .way-card .tog::before,.way-cell.open .way-card .tog::after{background:var(--ink)}
+.way-panel{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .38s ease,visibility 0s linear .38s}
+.way-cell.open .way-panel{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .38s ease,visibility 0s}
+.way-inner{overflow:hidden;min-height:0}
+.way-cell.open .way-inner{padding:6px 6px 8px}
+.way-inner .way-body{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-top:10px;padding:6px 24px 22px}
+.hint{font-size:.9rem;color:var(--ink-2);margin-top:14px}
+
+/* ---------- trust ---------- */
+#trust{background:var(--ink);color:#EAF2F4}
+#trust .eyebrow{background:rgba(159,214,217,.2);color:var(--rose)}
+#trust .display{color:#fff}
+.trust-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(26px,5vw,64px);align-items:center}
+.trust-text p{margin-bottom:16px;color:#dbe8ec}
+.trust-text .lead{color:#dbe8ec}
+blockquote{margin:26px 0 0;padding:20px 24px;border-inline-start:5px solid var(--rose);background:rgba(255,255,255,.06);border-radius:0 var(--radius) var(--radius) 0;font-family:var(--display);font-size:1.3rem;line-height:1.9;color:#fff}
+.rings-box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:22px}
+.rings-svg{display:block;width:min(340px,100%);margin:0 auto 14px}
+.ring{fill:rgba(255,255,255,.03);stroke:rgba(255,255,255,.28);stroke-width:1.5;transition:fill .35s,stroke .35s}
+.ring.on{fill:rgba(159,214,217,.2);stroke:var(--rose);stroke-width:2.4}
+.ring.cur{fill:rgba(159,214,217,.42)}
+.rcore{fill:var(--rose)}
+.rtxt{font-family:var(--body);font-size:12.5px;fill:#cfe0e5;text-anchor:middle}
+.chipbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px}
+.chipbar button{font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;color:#EAF2F4;background:transparent;border:1.5px solid rgba(255,255,255,.35);border-radius:99px;padding:5px 14px;line-height:1.5;transition:background .2s,color .2s,border-color .2s}
+.chipbar button:hover{border-color:var(--rose)}
+.chipbar button[aria-pressed="true"]{background:var(--rose);color:var(--ink);border-color:var(--rose)}
+.ring-cap{min-height:3.6em;text-align:center;font-size:1rem;color:#fff;line-height:1.8}
+.steps-static{padding-inline-start:22px;margin:0;color:#dbe8ec}
+.steps-static li{margin-bottom:6px}
+
+/* ---------- lab ---------- */
+#lab{background:var(--paper)}
+.lab-wrap{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);overflow:hidden}
+.lab-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--ink);color:#fff;padding:14px 24px}
+.lab-top .ttl{font-weight:700;display:flex;align-items:center;gap:10px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--rose)}
+.lab-top small{color:#cfe0e5;font-size:.82rem}
+.lab-body{padding:clamp(18px,3vw,32px)}
+.persona{display:flex;gap:16px;align-items:center;margin-bottom:20px;flex-wrap:wrap}
+.avatar{width:54px;height:54px;border-radius:50%;background:var(--rose);display:grid;place-items:center;font-family:var(--display);font-size:1.6rem;color:var(--ink);flex:none}
+.persona p{font-size:1rem;line-height:1.7}
+.persona b{font-weight:700}
+.alert{background:#FFF6EA;border:1.5px solid var(--m3);border-radius:14px;padding:16px 20px;margin-bottom:18px}
+.alert .row{display:flex;gap:10px;align-items:flex-start}
+.alert strong{font-weight:700}
+.alert .num-only{margin-top:6px;font-size:.95rem;color:var(--ink-2)}
+.q{font-weight:700;font-size:1.15rem;margin:22px 0 12px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.choice{all:unset;box-sizing:border-box;cursor:pointer;display:block;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;line-height:1.7;transition:border-color .2s,background .2s,transform .2s}
+.choice:hover{border-color:var(--ink-2);transform:translateY(-2px)}
+.choice:focus-visible{outline:3px solid var(--rose-d);outline-offset:3px}
+.choice b{display:block;font-size:1.02rem;margin-bottom:2px}
+.choice span{font-size:.92rem;color:var(--ink-2)}
+.choice[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.choice[aria-pressed="true"] span{color:#cfe0e5}
+.result{margin-top:18px;border-radius:14px;padding:18px 22px;background:var(--paper-2);border-inline-start:6px solid var(--rose-d)}
+.result[hidden]{display:none}
+.result h4{margin:0 0 4px;font-size:1.15rem}
+.result .why{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:.98rem}
+.result .why b{color:var(--rose-d)}
+.result .btn{margin-top:14px;padding:9px 20px;font-size:.95rem}
+.journey{margin-top:26px;border-top:2px dashed var(--line);padding-top:24px}
+.journey[hidden]{display:none}
+.journey h3{font-family:var(--display);font-size:1.7rem;line-height:1.4;margin-bottom:2px;outline:none}
+.jsub{color:var(--ink-2);font-size:.98rem;margin-bottom:16px}
+.dash{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:start}
+.chartbox{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 14px 10px}
+.chart{display:block;width:100%;height:auto}
+.gl{stroke:var(--line);stroke-width:1;stroke-dasharray:3 5}
+.lvl{font-size:11px;fill:var(--ink-2);font-family:var(--body)}
+.curve{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.curve2{fill:none;stroke:var(--m5);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:7 7;opacity:0;transition:opacity .5s}
+.curve2.on{opacity:1}
+.pt{stroke:#fff;stroke-width:3;transition:r .2s}
+.ptring{fill:none;stroke:var(--ink);stroke-width:2;opacity:0;transition:opacity .2s}
+.ptring.sel{opacity:1}
+.painflag{fill:var(--m1);font-size:11px;font-family:var(--body);font-weight:700;text-anchor:middle}
+.nodes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
+.node{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:8px 2px 6px;border-radius:12px;font-size:.88rem;line-height:1.4;border:1.5px solid transparent;transition:background .2s,border-color .2s;position:relative}
+.node:hover{background:var(--paper-2)}
+.node:focus-visible{outline:3px solid var(--rose-d);outline-offset:2px}
+.node[aria-pressed="true"]{background:#fff;border-color:var(--ink)}
+.node .ck{display:block;width:8px;height:8px;border-radius:50%;margin:0 auto 4px;background:transparent;border:1.5px solid var(--ink-2)}
+.node.seen .ck{background:var(--ink-2)}
+.node.pain .ck{border-color:var(--m1)}
+.node.pain.seen .ck{background:var(--m1)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.82rem;color:var(--ink-2);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:0;border-top:3px solid var(--ink);vertical-align:middle;margin-inline-end:6px}
+.legend i.d{border-top:3px dashed var(--m5)}
+.detail{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;min-height:230px}
+.detail .ph{color:var(--ink-2);font-size:.98rem}
+.detail h4{margin:0 0 6px;font-size:1.15rem}
+.mood{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:600;padding:2px 12px 2px 14px;border-radius:99px;color:#fff;margin-bottom:10px}
+.detail p{font-size:.98rem;line-height:1.8;margin-bottom:8px}
+.detail .tf{background:#FFF6EA;border-radius:10px;padding:8px 12px;border-inline-start:4px solid var(--m3)}
+.detail .tf b{font-size:.78rem;display:block;color:var(--m2)}
+.tag-pain{display:inline-block;background:var(--m1);color:#fff;font-size:.78rem;font-weight:700;padding:1px 10px;border-radius:99px;margin-inline-start:8px;vertical-align:middle}
+.progress{font-size:.88rem;color:var(--ink-2);margin-top:12px}
+.opp{margin-top:20px;border-radius:16px;padding:20px 24px;border:1.5px dashed var(--line);background:var(--paper)}
+.opp.unlocked{border:1.5px solid var(--m5);background:#F1F8F4}
+.opp h4{margin:0 0 6px;font-size:1.2rem}
+.opp .lock{color:var(--ink-2);font-size:.98rem}
+.opp ol{margin:8px 0 0;padding-inline-start:22px}
+.opp li{margin-bottom:4px}
+.opp .btn{margin-top:14px;padding:9px 20px;font-size:.95rem}
+.opp .btn[aria-pressed="true"]{background:var(--m5);border-color:var(--m5);color:#fff}
+.cap{font-size:.88rem;color:var(--ink-2);margin-top:8px}
+.reset{margin-top:20px;text-align:center}
+.reset button{font:inherit;font-size:.92rem;background:none;border:none;color:var(--ink-2);text-decoration:underline;cursor:pointer;padding:6px 10px}
+.lab-static{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 26px}
+.sim-note{margin-top:12px;font-size:.88rem;color:var(--ink-2)}
+
+/* ---------- carry ---------- */
+#carry{background:var(--paper-2)}
+.carry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 20px;transition:transform .2s,box-shadow .2s}
+.tile:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.tile .n{font-family:var(--display);font-size:1.9rem;color:var(--rose-d);line-height:1}
+.tile h3{font-size:1.12rem;margin:8px 0 6px}
+.tile p{font-size:.96rem;line-height:1.8;color:var(--ink-2)}
+
+/* ---------- closing ---------- */
+#close{text-align:center;padding-bottom:70px}
+#close .quote{font-family:var(--display);font-size:clamp(1.7rem,4.6vw,3rem);line-height:1.7;max-width:20em;margin:0 auto 22px}
+#close .quote span{background:linear-gradient(transparent 70%,rgba(159,214,217,.65) 70%)}
+#close .lead{margin:0 auto 30px}
+.cta.center{justify-content:center}
+footer{border-top:1px solid var(--line);padding:22px 0;font-size:.88rem;color:var(--ink-2);text-align:center}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .hero .wrap,.who-grid,.trust-grid,.dash{grid-template-columns:1fr}
+  .hero-art{max-width:300px;margin-inline:auto;order:-1}
+  .carry-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:700px){
+  body{font-size:17px}
+  .js .way-grid{grid-template-columns:1fr}
+  .choices{grid-template-columns:1fr}
+  .carry-grid{grid-template-columns:1fr}
+  .brand{font-size:1.1rem}
+  .lab-top{padding:12px 16px}
+  .who-title .q{font-size:8rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:.01ms!important;animation:none!important;scroll-behavior:auto!important}
+}
+
+/* ---------- v6 visual refinement ---------- */
+:root{
+ --ink:#20404F; --ink-2:#426773; --paper:#F3FCFC; --paper-2:#F1E9DE; --card:#FFFEFB;
+ --rose:#9FD6D9; --rose-d:#1E6670; --sand:#D9BD8C; --line:rgba(23,63,74,.15);
+ --radius:22px; --shadow:0 16px 38px rgba(23,63,74,.09);
+}
+body{font-size:18px;line-height:1.9;letter-spacing:0}
+.display{font-weight:800;letter-spacing:-.045em;line-height:1.3}
+.big{font-size:clamp(2.15rem,5.5vw,4.15rem)}
+.h2{font-size:clamp(1.85rem,4vw,2.85rem)}
+.eyebrow{font-weight:700;letter-spacing:0;padding:5px 15px}
+.hero{background:radial-gradient(ellipse at 82% 22%,rgba(159,214,217,.25),transparent 34%),radial-gradient(ellipse at 8% 88%,rgba(191,230,232,.22),transparent 30%)}
+.hero-art{filter:drop-shadow(0 14px 18px rgba(23,63,74,.07))}
+#who{background:linear-gradient(135deg,#F1E9DE 0%,#F7EEE8 54%,#F4E4E6 100%)}
+.who-title .q{font-family:var(--display);font-weight:800;opacity:.28}
+.who-title h2{font-size:clamp(3rem,8vw,6.2rem);font-weight:800}
+.chip{border-radius:17px;box-shadow:0 8px 22px rgba(23,63,74,.06)}
+.way-card{border-radius:20px;min-height:145px;background:linear-gradient(145deg,#fffefb,#f8f3eb)}
+.way-card .t{font-size:1.18rem;font-weight:800}
+.way-card .d{font-size:.94rem}
+.way-card .ico{width:48px;height:48px;color:var(--rose-d)}
+.way-cell.open .way-card{background:linear-gradient(120deg,#20404F,#285C68);box-shadow:0 14px 30px rgba(23,63,74,.18)}
+.way-inner .way-body{border-radius:18px;box-shadow:0 8px 24px rgba(23,63,74,.05)}
+#trust{background:radial-gradient(ellipse at 12% 20%,rgba(159,214,217,.13),transparent 34%),#20404F}
+.rings-box{border-radius:24px;box-shadow:0 14px 34px rgba(0,0,0,.1)}
+#lab{background:linear-gradient(180deg,#F3FCFC,#F6F0E8)}
+.lab-wrap{border-radius:26px;box-shadow:0 22px 55px rgba(23,63,74,.11)}
+.lab-top{background:linear-gradient(100deg,#20404F,#2D6873)}
+.choice{border-radius:17px;background:#FAF7F1}
+.choice:hover{box-shadow:0 8px 18px rgba(23,63,74,.07)}
+.choice[aria-pressed="true"]{background:linear-gradient(110deg,#20404F,#285C68)}
+.result{border-radius:18px}
+#carry{background:linear-gradient(135deg,#F1E9DE,#F7E9E9)}
+.tile{border-radius:20px;box-shadow:0 8px 24px rgba(23,63,74,.04)}
+.tile:hover{box-shadow:0 16px 32px rgba(23,63,74,.1)}
+#close{background:radial-gradient(ellipse at center,rgba(159,214,217,.2),transparent 60%)}
+.btn{border-radius:14px}
+.btn.primary{background:linear-gradient(110deg,#20404F,#2D6873);border-color:#20404F}
+@media(max-width:700px){body{font-size:16.5px}.who-title h2{font-size:clamp(3rem,14vw,4.4rem)}.way-card{min-height:unset}.links a{font-size:.82rem;padding:6px 9px}}
+
+
+/* ---------- v7: bolder creative-marketing direction ---------- */
+:root{--ink:#18264f;--ink-2:#48577d;--paper:#fff9f1;--paper-2:#f7e9df;--card:#fff;--rose:#58C7C7;--rose-d:#247D88;--sand:#BFE6E8;--line:rgba(24,38,79,.14);--m1:#e84d5b;--m2:#f28b38;--m3:#f6c84b;--m4:#57a77a;--m5:#247d88;--shadow:0 18px 45px rgba(36,34,82,.12)}
+body{background:var(--paper);color:var(--ink)}
+.topbar{background:rgba(243,252,252,.94);border-bottom:1px solid rgba(24,38,79,.1)}
+.brand{color:#18264f}.links a:hover{background:#ffe0e9}
+.hero{min-height:650px;background:radial-gradient(circle at 85% 15%,#CDEFF2 0 12%,transparent 30%),radial-gradient(circle at 4% 90%,#D6F3F5 0 10%,transparent 27%),linear-gradient(120deg,#fff9f1,#f9e9f0 55%,#e9f4f4);}
+.hero .wrap{grid-template-columns:1fr 1fr;gap:28px}.hero-art{display:none}
+.hero-visual{width:100%;border-radius:34px;overflow:hidden;box-shadow:0 25px 65px rgba(31,39,83,.18);transform:rotate(1.2deg);border:8px solid white}
+.hero-visual img{display:block;width:100%;height:390px;object-fit:cover;object-position:center}
+.hero h1 em{color:#247D88}.hero .eyebrow{background:#ffe0e9;color:#1E6670}
+.btn{border-radius:999px}.btn.primary{background:linear-gradient(110deg,#247D88,#f27c58);border-color:#247D88;box-shadow:0 9px 22px #247D8833}
+#who{background:linear-gradient(135deg,#ffe6ec,#E3FEFE 55%,#e9f5f1)}
+.who-title h2{color:#18264f}.chip{border:0;border-radius:20px;background:#fff;box-shadow:0 12px 26px rgba(36,34,82,.08)}.chip b{color:#247D88}
+#way{background:#fffaf4}.way-card{background:linear-gradient(145deg,#fff,#fff1f5);border:1px solid #f5d4df;box-shadow:0 10px 24px rgba(36,34,82,.06)}.way-card .ico{color:#247D88}.way-card .num{color:#ed6a43}.way-cell.open .way-card{background:linear-gradient(120deg,#202c59,#394c83)}
+#trust{background:radial-gradient(circle at 90% 10%,#42558b,transparent 35%),linear-gradient(135deg,#18264f,#24335f);}
+.rings-box{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2)}
+#lab{background:linear-gradient(135deg,#E3FEFE,#ffe8ef 50%,#e9f5f2)}.lab-wrap{border:0;box-shadow:0 24px 60px rgba(36,34,82,.14)}.lab-top{background:linear-gradient(100deg,#18264f,#20404F)}.choice{background:#fff;border:1.5px solid #e8d9e4}.choice:hover{border-color:#247D88}.choice[aria-pressed=true]{background:linear-gradient(110deg,#202c59,#20404F)}
+#carry{background:linear-gradient(135deg,#e9f5f2,#fce6ed 60%,#E3FEFE)}.tile{border:0;box-shadow:0 12px 28px rgba(36,34,82,.08);position:relative;overflow:hidden}.tile:after{content:"✦";position:absolute;top:10px;left:16px;color:#9FD6D9;font-size:2rem}.tile .n{color:#247D88}
+#close{background:linear-gradient(135deg,#18264f,#3b3978);color:white}#close .quote{color:#fff}#close .lead{color:#e7e8f4}#close .eyebrow{color:#CDEFF2;background:#ffffff20}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero-visual{order:-1;max-width:620px;margin-inline:auto}.hero-visual img{height:300px}}
+@media(max-width:700px){.hero-visual img{height:240px}.hero{min-height:unset}}
+
+/* ===== v9: contemporary creative agency direction ===== */
+:root{
+ --ink:#20404F;--ink-2:#3F6676;--paper:#F3FCFC;--paper-2:#E3FEFE;--card:#FFFFFF;
+ --rose:#9FD6D9;--rose-d:#247D88;--sand:#BFE6E8;--line:rgba(23,35,75,.13);
+ --m1:#F05B67;--m2:#F28B43;--m3:#E9B83F;--m4:#70B96C;--m5:#20A58B;
+ --radius:24px;--shadow:0 16px 44px rgba(40,38,91,.12);
+}
+body{background:var(--paper);color:var(--ink);font-size:18px}
+.topbar{background:rgba(243,252,252,.9);border-bottom:1px solid rgba(23,35,75,.1);box-shadow:0 4px 22px rgba(23,35,75,.05)}
+.brand{background:linear-gradient(100deg,#247D88,#20404F);background-clip:text;-webkit-background-clip:text;color:transparent}
+.links a{font-weight:700}.links a:hover{background:#E3FEFE;color:#20404F}
+.hero{isolation:isolate;background:radial-gradient(ellipse at 8% 15%,rgba(159,214,217,.58),transparent 36%),radial-gradient(ellipse at 90% 80%,rgba(119,94,221,.2),transparent 38%),linear-gradient(130deg,#F3FCFC 0%,#F9F0FF 54%,#FFF3E7 100%);padding-block:clamp(55px,9vw,112px)}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;z-index:-1;pointer-events:none}
+.hero:before{width:210px;height:210px;border:2px dashed rgba(36,125,136,.3);inset-inline-start:-80px;top:8%;animation:orbit 28s linear infinite}
+.hero:after{width:125px;height:125px;background:linear-gradient(135deg,rgba(191,230,232,.55),rgba(159,214,217,.25));inset-inline-end:4%;bottom:4%;filter:blur(1px);animation:floaty 6s ease-in-out infinite}
+.hero .wrap{gap:clamp(25px,5vw,64px)}
+.hero h1 em{color:#247D88;text-shadow:0 8px 28px rgba(36,125,136,.12)}
+.hero p.lead{color:#39466F}
+.hero-visual{position:relative;isolation:isolate}
+.hero-visual:before{content:"";position:absolute;inset:8% -5% -5% 8%;border-radius:34px;background:linear-gradient(135deg,#9FD6D9,#BFE6E8 48%,#58C7C7);transform:rotate(5deg);z-index:-1;filter:saturate(1.1)}
+.hero-visual img{border-radius:30px;box-shadow:0 25px 60px rgba(39,35,87,.2);border:5px solid white;animation:floaty 7s ease-in-out infinite}
+.eyebrow{background:#D6F3F5;color:#1E6670;font-weight:800;letter-spacing:.03em}
+.btn{border-radius:13px;border-color:#20404F;box-shadow:0 6px 0 rgba(23,35,75,.08)}
+.btn.primary{background:linear-gradient(105deg,#247D88,#20404F);border-color:transparent;box-shadow:0 9px 22px rgba(32,64,79,.2)}
+.btn.primary:hover{background:linear-gradient(105deg,#1E6670,#173544)}
+#who{background:linear-gradient(145deg,#E3FEFE,#FFF8F2 70%)}
+.who-title .q{color:#BFE6E8;opacity:.85}
+.chip{border-radius:18px;border:1px solid rgba(112,72,200,.15);box-shadow:0 9px 25px rgba(79,57,143,.08);transition:transform .25s,box-shadow .25s}
+.chip:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:var(--shadow)}
+.chip b{color:#247D88}
+#way{background:radial-gradient(circle at 95% 5%,rgba(159,214,217,.22),transparent 28%),#F3FCFC}
+.way-card{border-radius:22px;border:1px solid rgba(112,72,200,.16);box-shadow:0 9px 24px rgba(40,38,91,.06)}
+.way-card .num{color:#247D88}.way-card .ico{color:#20404F}
+.way-card:hover{border-color:#247D88;box-shadow:0 18px 38px rgba(36,125,136,.12)}
+.way-cell.open .way-card{background:linear-gradient(120deg,#173544,#20404F);border-color:#20404F}
+.way-inner .way-body{border-radius:20px;background:linear-gradient(145deg,#fff,#FFF7FB)}
+#trust{background:radial-gradient(circle at 12% 12%,rgba(36,125,136,.35),transparent 30%),radial-gradient(circle at 90% 90%,rgba(112,72,200,.32),transparent 34%),linear-gradient(135deg,#20404F,#242D62 60%,#3D286E);position:relative;overflow:hidden}
+#trust:after{content:"✳  ✦  ✳";position:absolute;inset-inline-end:3%;top:5%;font-size:clamp(2rem,5vw,4rem);letter-spacing:.5em;color:rgba(255,255,255,.08);pointer-events:none}
+#trust .eyebrow{background:rgba(159,214,217,.16);color:#CDEFF2}
+blockquote{border-inline-start-color:#9FD6D9;background:rgba(255,255,255,.09);border-radius:4px 20px 20px 4px}
+.rings-box{border-radius:24px;background:rgba(255,255,255,.08);backdrop-filter:blur(8px)}
+#lab{background:linear-gradient(180deg,#F3FCFC,#F2EEFF 100%)}
+.lab-wrap{border:0;border-radius:28px;box-shadow:0 20px 55px rgba(40,38,91,.13)}
+.lab-top{background:linear-gradient(100deg,#20404F,#20404F 65%,#247D88);padding:18px 26px}
+.dot{background:#BFE6E8;box-shadow:0 0 0 6px rgba(191,230,232,.15)}
+.alert{background:#E3FEFE;border-color:#BFE6E8;border-radius:18px}
+.choice{border-radius:18px;background:linear-gradient(145deg,#FFF,#FFF8FC);border-color:rgba(112,72,200,.18);box-shadow:0 7px 20px rgba(40,38,91,.05)}
+.choice:hover{border-color:#247D88;box-shadow:0 12px 28px rgba(36,125,136,.1)}
+.choice[aria-pressed="true"]{background:linear-gradient(120deg,#173544,#6747A9);border-color:#6747A9}
+.result{background:#E3FEFE;border-inline-start-color:#247D88;border-radius:18px}
+.chartbox,.detail{border-radius:20px;background:#FFFCFF}
+.node[aria-pressed="true"]{border-color:#247D88;background:#D6F3F5}
+.opp.unlocked{background:#E9F8F3;border-color:#20A58B}
+#carry{background:linear-gradient(140deg,#E3FEFE,#FFF4E9)}
+.tile{border-radius:22px;box-shadow:0 9px 25px rgba(40,38,91,.06);position:relative;overflow:hidden}
+.tile:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:rgba(159,214,217,.18);inset-inline-end:-34px;top:-34px}
+.tile:hover{transform:translateY(-7px) rotate(-.5deg);box-shadow:var(--shadow)}
+.tile .n{color:#247D88}
+#close{background:radial-gradient(ellipse at 50% 0%,rgba(36,125,136,.13),transparent 55%),#F3FCFC}
+#close .quote span{background:linear-gradient(transparent 70%,rgba(159,214,217,.8) 70%)}
+footer{background:#20404F;color:#fff}
+/* motion + visual rhythm */
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes shimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+@media (prefers-reduced-motion:no-preference){
+ .way-cell,.tile,.choice,.chip{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+ .sec-head .eyebrow{background-image:linear-gradient(110deg,#D6F3F5 0%,#F5E8FF 50%,#D6F3F5 100%);background-size:200% 100%;animation:shimmer 8s linear infinite}
+}
+@media(max-width:760px){
+ body{font-size:17px}.hero .wrap{grid-template-columns:1fr}.hero-visual{max-width:560px;margin:10px auto 0}.hero-visual:before{inset:6% -2% -3% 6%}
+ .who-grid,.trust-grid{grid-template-columns:1fr}.carry-grid{grid-template-columns:1fr 1fr}.choices{grid-template-columns:1fr}.dash{grid-template-columns:1fr}.links a{font-size:.8rem;padding:5px 9px}
+}
+@media(max-width:460px){.wrap{width:min(100% - 28px,1100px)}.carry-grid{grid-template-columns:1fr}.way-card{padding:16px}.lab-body{padding:14px}.nodes{grid-template-columns:repeat(5,minmax(0,1fr))}.node{font-size:.75rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+</style>
+<meta property="og:title" content="نسايم الحويطي — تجربة العميل"><meta property="og:description" content="صفحة تفاعلية تعرّفكم بطريقتي في فهم الناس وتحليل التجربة."><style>@media(max-width:760px){.hero>.wrap{display:flex!important;flex-direction:column}.hero-visual{order:2;margin-top:28px}.topbar .links a:last-child{display:none}}</style><style>.hero-visual img{filter:none!important}</style><style>.eyebrow{background:#D6F3F5!important;color:#1E6670!important}.hero{background-image:none}.hero::before,.hero::after{background:radial-gradient(circle,rgba(159,214,217,.35),transparent 65%)!important}</style></head>
+<body id="top">
+
+<nav class="topbar" aria-label="أقسام الصفحة">
+  <div class="wrap">
+    <a class="brand" href="#top">نسايم الحويطي</a>
+    <div class="links">
+      <a href="#who">من أنا</a>
+      <a href="#way">طريقتي</a>
+      <a href="#trust">الثقة</a>
+      <a href="#lab">التحدي</a>
+      <a href="#close">التحدي لكم</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow rise">إلى فريق غاية</span>
+      <h1 class="display big rise d1">سألتم: «أنتِ مين؟»<br>وهذا <em>جوابي</em>.</h1>
+      <p class="lead rise d2">أنا نسايم، وأتقدّم لوظيفة «مسؤولة تجربة العميل». لن أعدّد لكم ما فعلته، بل سأريكم كيف أفكّر.<br><b>قبل أن تكملوا، سؤال:</b> عميلة كتبت لكم ولم يصلها ردّ منذ يومين. ما أول ما تفعلونه؟<br>جوابي في آخر الصفحة، وبينهما ستعرفون من أنا، وخلفيتي التقنية في علوم الحاسب تعينني على قراءة ما وراء التجربة.</p>
+      <div class="cta rise d3">
+        <a class="btn primary" href="#who">ابدأوا من هنا</a>
+        <a class="btn" href="#lab">جرّبوا رحلة العميلة</a>
+      </div>
+    </div>
+    <div class="hero-visual"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNDIwIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQyMCIgcng9IjMwIiBmaWxsPSIjRTNGRUZFIi8+CjxjaXJjbGUgY3g9IjUwMCIgY3k9IjcwIiByPSIxMjAiIGZpbGw9IiNCRkU2RTgiIG9wYWNpdHk9Ii41NSIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iMzcwIiByPSIxMDAiIGZpbGw9IiM5RkQ2RDkiIG9wYWNpdHk9Ii40Ii8+CjxwYXRoIGQ9Ik01MzAgMjcwIEM0NDAgMjcwIDQ1NSAxMzAgMzYwIDE1MCBTMjcwIDMxMCAxNzUgMjE1IFMxMjAgMTIwIDcwIDEyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjA0MDRGIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWRhc2hhcnJheT0iMiAxNCIvPgo8ZyBmb250LWZhbWlseT0iVGFqYXdhbCxUYWhvbWEsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzIwNDA0RiI+CjxjaXJjbGUgY3g9IjUzMCIgY3k9IjI3MCIgcj0iMTUiIGZpbGw9IiMyMDQwNEYiLz48dGV4dCB4PSI1MzAiIHk9IjMxNSI+2YXZhNin2K3YuNipPC90ZXh0Pgo8Y2lyY2xlIGN4PSIzNjAiIGN5PSIxNTAiIHI9IjE1IiBmaWxsPSIjMjA0MDRGIi8+PHRleHQgeD0iMzYwIiB5PSIxMTIiPtil2LXYutin2KE8L3RleHQ+CjxjaXJjbGUgY3g9IjE3NSIgY3k9IjIxNSIgcj0iMTUiIGZpbGw9IiMyNDdEODgiLz48dGV4dCB4PSIxNzUiIHk9IjI2MiI+2YHZh9mFPC90ZXh0Pgo8Y2lyY2xlIGN4PSI3MCIgY3k9IjEyMCIgcj0iMjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI0N0Q4OCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGNpcmNsZSBjeD0iNzAiIGN5PSIxMjAiIHI9IjEzIiBmaWxsPSIjMjQ3RDg4Ii8+PHRleHQgeD0iNzAiIHk9IjE4MCI+2KPYq9ixINi32YrYqDwvdGV4dD48L2c+Cjx0ZXh0IHg9IjMwMCIgeT0iMzg1IiBmb250LWZhbWlseT0iVGFqYXdhbCxUYWhvbWEsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzNGNjY3NiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+2YTZg9mEINiq2KzYsdio2Kkg2LfYsdmK2YLYjCDZiNij2K3YqCDYo9mGINij2KzYr9mHPC90ZXh0Pjwvc3ZnPg==" alt="مشهد إبداعي يجمع أدوات التسويق وتجربة العميل وتحليل البيانات" loading="eager"></div>
+  </div>
+</header>
+
+<main>
+
+<section id="who" aria-labelledby="who-h">
+  <div class="wrap who-grid">
+    <div class="who-title">
+      <span class="q" aria-hidden="true">؟</span>
+      <h2 id="who-h" class="display">من أنا؟</h2><div class="chips"><div class="chip"><b>فضول</b>أسأل لأفهم ما وراء الظاهر</div><div class="chip"><b>إبداع</b>أحب الكتابة وصناعة الأفكار</div><div class="chip"><b>تحليل</b>أبحث عن النمط والسبب</div></div>
+      <p>«لكل شخص طريقته في أن يُفهَم.»</p>
+    </div>
+    <div class="who-text">
+      <p>أنا نسايم؛ أحب التعلّم، وأستمتع بتفكيك المشكلة إلى تفاصيلها ثم البحث عن طريقة أوضح وألطف لحلّها. لديّ جانب تحليلي تشكّل من دراستي لعلوم الحاسب، وجانب إنساني ظهر في التدريس وفي المواقف التي اختارني فيها الآخرون للاستماع إليهم. تخرجت من جامعة تبوك بمعدل <strong>4.70 من 5</strong> وكنت الأولى على دفعتي.</p>
+      <p>عملتُ متعاونةً في تدريس علوم الحاسب بجامعة تبوك، وتعاملتُ مع طالبات بمستويات وأساليب تعلّم مختلفة، فتعلّمتُ أن الناس لا يُفهَمون بطريقة واحدة، وأن الشرح الجيد هو الذي يغيّر طريقته حتى يصل.</p>
+      <p>أحب الكتابة وصناعة الأفكار، وأنتبه للتفاصيل التي قد تبدو صغيرة لكنها تغيّر التجربة. أستمتع بالتعلّم والتجربة، وأميل إلى السؤال: هل هناك طريقة أبسط؟ أوضح؟ وأكثر قربًا من الشخص الذي نريد الوصول إليه؟ وأُصغي قبل أن أُصدر حكمًا؛ لأن الفهم الجيد يبدأ من هنا.</p>
+      <p>أجمع بين أكثر من زاوية: خلفية تقنية تساعدني على فهم الأنظمة والبيانات، وتجربة تعليمية صقلت قدرتي على تبسيط المعلومة والتواصل مع أنماط مختلفة، واهتمام بالكتابة وصناعة الأفكار. كما تولّيت مسؤولية الموارد البشرية في نادٍ طلابي، وشاركت في تنظيم الأنشطة والعمل مع فريق؛ وهي تجارب أضافت إلى فهمي للأشخاص والتنسيق والمسؤولية.</p>
+      <p>لم أعمل بعد في وظيفة متخصصة بتجربة العميل، لكن لديّ أساس أستطيع البناء عليه في هذا المجال. دراستي لعلوم الحاسب وتفاعل الإنسان والحاسوب، وتجربتي في التدريس والعمل على مشروع تخرّج قائم على آراء المستخدمين، عززت قدرتي على الإنصات، وتحليل الاحتياجات، وملاحظة التفاصيل، وتحويل الملاحظات إلى فرص تحسين قابلة للاختبار والقياس.</p>
+      <p><strong>أؤمن أن التجربة الجيدة لا تبدأ من افتراض ما يحتاجه العميل، بل من فهمه أولًا.</strong></p>
+      <div class="chips" aria-label="لمحات سريعة">
+        <div class="chip"><b>4.70 / 5</b>الأولى على الدفعة</div>
+        <div class="chip"><b>+170</b>مشاركًا في استطلاع مشروع التخرج</div>
+        <div class="chip"><b>HCI</b>مقرر دراسي: تفاعل الإنسان والحاسوب</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="way" aria-labelledby="way-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">طريقتي في التعامل</span>
+      <h2 id="way-h" class="display h2">أربع عادات صغيرة، وأثرها كبير</h2>
+      <p class="lead js-only">اضغط على أي بطاقة لترى ما تعنيه عندي، ومثالًا من تجربتي، وكيف تفيد تجربة العميل.</p>
+    </div>
+
+    <div id="wayList" class="way-item-list">
+      <article class="way-item" data-icon="eye" data-teaser="لا يوجد شخصان يطلبان المساعدة بالطريقة نفسها.">
+        <h3>ألاحظ الاختلاف</h3>
+        <div class="way-body">
+          <div class="blk"><span class="k">المعنى</span>أنتبه للفروق الصغيرة بين الناس: من يحتاج وقتًا، ومن يحتاج مثالًا، ومن يحتاج أن يشعر أولًا أنه مفهوم. الملاحظة عندي تسبق الحكم.</div>
+          <div class="blk ex"><span class="k">مثال من تجربتي</span>مع طالبات بمستويات وأساليب تعلّم مختلفة، لم يكن الشرح الواحد يكفي الجميع. كنتُ أنتبه إلى من وصلت ومن لم تصل، ولماذا.</div>
+          <div class="blk cx"><span class="k">في تجربة العميل</span>العميل نادرًا ما يقول لك أين تعثّر. ومن يلاحظ التفاصيل الصغيرة يكتشف سبب المغادرة قبل أن يتحول إلى نمط متكرر.</div>
+        </div>
+      </article>
+      <article class="way-item" data-icon="ear" data-teaser="الحل الجاهز قد يعالج مشكلة لم تكن موجودة.">
+        <h3>أستمع قبل أن أقترح</h3>
+        <div class="way-body">
+          <div class="blk"><span class="k">المعنى</span>أطلب الصورة كاملة قبل أن أقترح: ما الذي حدث؟ وكيف رآه كل طرف؟ ثم أفكر في المخرج.</div>
+          <div class="blk ex"><span class="k">مثال من تجربتي</span>حين كانت تحدث مواقف بين الطلاب وأعضاء هيئة التدريس، كنتُ أستمع إلى وجهات النظر المختلفة وأحاول فهم الموقف قبل إبداء رأيي. وفي مشروع تخرجي جمعتُ آراء أكثر من 170 مشاركًا قبل أن نبني تطبيقًا للأطفال.</div>
+          <div class="blk cx"><span class="k">في تجربة العميل</span>الاقتراح الذي يبدأ من الإنصات يعالج السبب الحقيقي لا العَرَض الظاهر.</div>
+        </div>
+      </article>
+      <article class="way-item" data-icon="tune" data-teaser="الفكرة نفسها تُقال بأكثر من طريقة.">
+        <h3>أُكيّف أسلوبي</h3>
+        <div class="way-body">
+          <div class="blk"><span class="k">المعنى</span>الرسالة الجيدة تتغير بحسب من تخاطبه: نبرتها، ومفرداتها، وسرعتها.</div>
+          <div class="blk ex"><span class="k">مثال من تجربتي</span>كنتُ أغيّر طريقة الشرح بحسب حاجة الطالبة، حتى تصل إلى الفهم، لا حتى أنتهي أنا من الشرح.</div>
+          <div class="blk cx"><span class="k">في تجربة العميل</span>العميل المتعجّل والعميل المتردد يحتاجان صوتين مختلفين، وكلاهما يستحق أن يُفهَم.</div>
+        </div>
+      </article>
+      <article class="way-item" data-icon="ripple" data-teaser="ما يبقى بعد الحديث أهم مما قيل فيه.">
+        <h3>أهتم بالأثر</h3>
+        <div class="way-body">
+          <div class="blk"><span class="k">المعنى</span>أعرف أن أثر التعامل لا يُقاس بما أقوله عن نفسي؛ بل بما يقوله الآخرون بعد التجربة. وقد أخبرني من تعاملوا معي أن اللطف والمودة والامتنان والشعور بالقرب والارتياح هي أكثر ما يذكرونه عني.</div>
+          <div class="blk ex"><span class="k">ما يقوله الآخرون عني</span>اللطف وصف يكرره أشخاص تعاملوا معي فعلًا؛ يذكرونني بمودة وامتنان، ويقولون إنهم يشعرون بالقرب والارتياح في التعامل معي. هذا ليس انطباعًا أضعه لنفسي، بل أثر وصلني منهم وتكرر في كلماتهم.</div>
+          <div class="blk cx"><span class="k">في تجربة العميل</span>التجربة التي تترك أثرًا طيبًا هي التي تُعيد العميل، وتجعله يحكي عنكم لغيره.</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="trust" aria-labelledby="trust-h">
+  <div class="wrap trust-grid">
+    <div class="trust-text">
+      <span class="eyebrow">الثقة والأثر الإنساني</span>
+      <h2 id="trust-h" class="display h2">ثقة تتجاوز حدود دوري</h2>
+      <p class="lead" style="margin:10px 0 18px">لم يقتصر حضوري في الجامعة على التدريس.</p>
+      <p>حتى الطلاب الذين لم أكن أدرّسهم كانوا يرجعون إليّ عندما يواجهون موقفًا أو مشكلة، ويستشيرونني في كيفية التصرف. ولم تقتصر هذه الثقة على الطلاب؛ فقد كان بعض أعضاء هيئة التدريس يستشيرونني، وكذلك رئيسة القسم ووكيلة الجامعة، وأشخاص من الإدارة، رغم أنني كنتُ أصغر سنًا من كثير ممن كانوا يرجعون إليّ.</p>
+      <p>لم يكن لديّ منصب أو دور رسمي يفرض عليّ ذلك. كنت أستمع أولًا، وأحاول فهم اختلاف وجهات النظر، ثم أشارك رأيي بهدوء. تكرار رجوع أشخاص من مستويات مختلفة إليّ كان دليلًا على ثقة حقيقية أقدّرها، لا صلاحية رسمية.</p>
+      <p>والأمر الذي لفتني أن هذه الثقة لم تكن مرتبطة بمادة أدرّسها أو بمهمة محددة؛ بل بطريقة تعاملي مع المواقف والناس.</p>
+      <blockquote>«يقول لي من تعاملوا معي إنهم يذكرونني باللطف والمودة، وإنهم شعروا بالارتياح والقرب في الحديث معي. وبعضهم عبّر عن امتنانه لهذا التعامل. هذه كلماتهم هم، وليست صفة أكتفي بوصف نفسي بها.»</blockquote>
+    </div>
+    <div class="rings-box">
+      <div id="ringsMount" class="js-only"></div>
+      <div class="no-js-only">
+        <p style="margin-bottom:8px;font-weight:600">كيف اتسعت دائرة الثقة:</p>
+        <ol class="steps-static">
+          <li>طالباتي: أبدأ من حيث أنا، أُدرّس وأُصغي.</li>
+          <li>طلاب لم أدرّسهم: يرجعون إليّ في المواقف والمشكلات.</li>
+          <li>أعضاء هيئة التدريس: كان بعضهم يستشيرني أيضًا.</li>
+          <li>رئيسة القسم ووكيلة الجامعة وأشخاص من الإدارة: امتدت الثقة إلى مستويات أكاديمية وإدارية وقيادية، رغم أنني كنت أصغر سنًا من كثير ممن استشاروني.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lab" aria-labelledby="lab-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">تجربة تفاعلية</span>
+      <h2 id="lab-h" class="display h2">لو كنتِ مكان العميلة… هل ستخسرينها أم تكتشفين السبب؟</h2>
+      <p class="lead">أمامك موقف يبدو بسيطًا: عميلة غادرت قبل الدفع. أمامك ثلاث قرارات، لكن واحدًا منها فقط يفتح لك ما لا تقوله الأرقام. اختاري، ثم تابعي أثر قرارك.</p>
+    </div>
+
+    <div id="labMount" class="js-only"></div>
+
+    <div class="lab-static no-js-only">
+      <p><b>المشهد:</b> عميلة افتراضية اسمها ليلى كانت تشتري هدية لصديقتها، ووصلت إلى صفحة الدفع ثم غادرت دون إتمام الطلب.</p>
+      <p style="margin-top:8px"><b>ما تقوله الأرقام:</b> «غادرت أفهم ما أخّر الرد». هذا كل ما فيها.</p>
+      <p style="margin-top:8px"><b>ما تقوله الرحلة:</b> كانت تحتاج الهدية قبل نهاية الأسبوع، ولم تجد موعد التوصيل في صفحة المنتج. وحين ظهر الموعد أخيرًا في صفحة الدفع، بعد إدخال العنوان كاملًا، كان بعد الموعد الذي تريده. فأغلقت الصفحة.</p>
+      <p style="margin-top:8px"><b>فرصة التحسين:</b> إظهار موعد التوصيل المتوقع في صفحة المنتج، وتقصير نموذج الدفع، وإرسال رسالة تسألها «ما الذي أوقفك؟» بدل خصم عشوائي.</p>
+      <p class="sim-note">تبدأ المحاكاة تلقائيًا عند فتح الصفحة في متصفح يدعم JavaScript. المشهد والشخصية افتراضيان للتوضيح.</p>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="carry" aria-labelledby="carry-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">ما أحمله معي</span>
+      <h2 id="carry-h" class="display h2">ما سأضيفه إلى تجربة عملائكم</h2>
+      <p class="lead">مهارات تنتقل معي من تجاربي السابقة، وأخرى أطوّرها كل يوم.</p>
+    </div>
+    <div class="carry-grid">
+      <article class="tile"><div class="n">١</div><h3>إنصات وذكاء اجتماعي</h3><p>أفهم الناس وأتعامل مع اختلافهم بهدوء، وأتدرّب باستمرار على مهارات التواصل والذكاء الاجتماعي والتأثير والإقناع.</p></article>
+      <article class="tile"><div class="n">٢</div><h3>تفكير في تجربة المستخدم</h3><p>درستُ تفاعل الإنسان والحاسوب، وبنيتُ مع فريقي تطبيقًا للأطفال بعد جمع آراء أكثر من 170 مشاركًا، وحضرتُ مؤخرًا ورشة في UI/UX.</p></article>
+      <article class="tile"><div class="n">٣</div><h3>تحليل البيانات والأعمال</h3><p>أحب تحويل الملاحظات إلى أرقام وقرارات: Excel وPower BI وSQL، وحضرتُ ورشة في تحليل البيانات.</p></article>
+      <article class="tile"><div class="n">٤</div><h3>كتابة وتواصل واضح</h3><p>أكتب منذ طفولتي، وأعرف كيف أصوغ الرسالة بحسب من يقرؤها، فتصل بلطف ووضوح.</p></article>
+      <article class="tile"><div class="n">٥</div><h3>تعلّم سريع لا يتوقف</h3><p>أتعلّم بسرعة، ودوراتي متواصلة في حل المشكلات وإدارة الوقت والتفكير الإبداعي والعمل بمهنية.</p></article>
+      <article class="tile"><div class="n">٦</div><h3>تنظيم ومسؤولية فريق</h3><p>تجربتي في مسؤولية الموارد البشرية بالنادي الطلابي وتنظيم الأنشطة عززت لديّ التنسيق، ومتابعة المهام، والتعامل مع احتياجات الفريق.</p></article>
+      <article class="tile"><div class="n">٧</div><h3>تبسيط المعرفة والتواصل</h3><p>درّست مقررات تقنية متنوعة، من البرمجة وقواعد البيانات إلى الشبكات وأمن المعلومات؛ وهذا درّبني على شرح المعقّد بوضوح وتغيير الأسلوب بحسب المتلقي.</p></article>
+      <article class="tile"><div class="n">٨</div><h3>مبادرة وتعلّم بالتطبيق</h3><p>أميل إلى تحويل الفكرة إلى تجربة قابلة للمراجعة: أجمع الملاحظات، أرتّبها، أختبر الحل، ثم أبحث عمّا يمكن تحسينه.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="close" aria-labelledby="close-h">
+  <div class="wrap cl">
+    <h2 id="close-h" class="cl-t">الناس ينسون ما قيل لهم،<br>لكنهم يتذكرون كيف شعروا وهم يتحدثون معك.</h2>
+    <p class="cl-p">لكل علامة غاية، ولكل عميل طريقته في أن يُفهَم، وبين الاثنين تتشكّل التجربة. وهذا ما أحرص عليه: أن أفهم الاحتياج، وأستمع إلى صوت العميل، وأحلل أين تعثّرت التجربة، وأسهم في تحسينها. وأعمل بالوضوح نفسه في المكتب أو عن بُعد: رسالة مكتوبة جيدة تغني عن اجتماع كامل.</p>
+    <div class="cl-box">
+      <p class="cl-h">تحدٍّ صغير لكم</p>
+      <p>عميلة تنتظر ردًا منذ يومين ولا تعرف هل وصل طلبها. ما أول ما أفعله؟</p>
+      <div class="cl-c" role="group" aria-label="اختاروا موضع التعثر">
+        <button type="button" aria-pressed="false" data-k="0">أرد فورًا وأعتذر</button>
+        <button type="button" aria-pressed="false" data-k="1">عند الدفع</button>
+        <button type="button" aria-pressed="false" data-k="2">أطمئنها بموعد واضح</button>
+      </div>
+      <p class="cl-r" id="clr" aria-live="polite">اختاروا، وسأخبركم لماذا.</p>
+    </div>
+    <p class="cl-o"><b>اقتراحي:</b> أعطوني نقطة تواصل واحدة مع عميل (رسالة ترحيب، أو رد على شكوى، أو خطوات طلب)، وأرجع لكم بملاحظاتي. جرّبوني على مهمة صغيرة، وتحكمون بأنفسكم.</p>
+    <div class="cta center"><a class="cl-m" href="mailto:nasaym.alhawiti@gmail.com?subject=%D8%AA%D8%AD%D8%AF%D9%8A%20%D8%BA%D8%A7%D9%8A%D8%A9">أرسلوا لي مهمة تجريبية</a></div>
+    <p class="cl-f">نسايم أحمد الحويطي · ضباء · 0502205329</p>
+  </div>
+</section>
+<style>
+#close{background:#20404F!important;background-image:none!important;color:#fff!important;padding:96px 0!important}
+#close::before,#close::after{display:none!important}
+#close .cl{text-align:center;max-width:820px;margin:auto}
+#close .cl-t{font-family:var(--display);font-size:clamp(26px,4.6vw,46px);line-height:1.6;color:#fff!important;margin:0 0 18px}
+#close .cl-p,#close .cl-o{color:#e8efe9!important;font-size:1.1rem;margin:0 auto 30px;max-width:60ch}
+#close .cl-o b{color:#9FD6D9}
+#close .cl-box{border:1.5px solid rgba(159,214,217,.6);border-radius:22px;padding:26px 20px;margin:0 auto 30px}
+#close .cl-box p{color:#fff!important;margin:0 auto 14px;max-width:56ch}
+#close .cl-h{color:#9FD6D9!important;font-weight:700;font-size:1.2rem}
+#close .cl-c{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#close .cl-c button{font:inherit;color:#fff;background:transparent;border:1.5px solid rgba(255,255,255,.55);border-radius:30px;padding:10px 20px;cursor:pointer;transition:background .25s}
+#close .cl-c button:hover{background:rgba(255,255,255,.14)}
+#close .cl-c button[aria-pressed=true],#close .cl-c button[aria-pressed=true]:hover{background:#9FD6D9!important;color:#20404F!important;border-color:#9FD6D9!important;font-weight:700;opacity:1!important;box-shadow:none!important;transform:none!important}
+#close .cl-r{min-height:4.4em;margin:18px auto 0!important}
+#close .cta{display:flex!important;justify-content:center}
+#close .cl-m{display:inline-block;background:#9FD6D9;color:#20404F!important;font-weight:700;padding:14px 28px;border-radius:30px;text-decoration:none}
+#close .cl-f{color:#cfdcd6!important;font-size:.95rem;margin:26px 0 0}
+#close button:focus-visible,#close a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+<script>
+(function(){var T=["الاعتذار السريع يطمئنها، لكنه وحده لا يكفي. سأضيف خطوة بعده: أعرف ما حدث، وأخبرها بما سيحدث الآن.","قبل أن أعد بأي شيء، أريد أن أعرف أين توقف الطلب: عندنا أم عندها؟ فالجواب الصادق يبدأ من الفهم، ثم أمنعه من التكرار لعميلة أخرى.","الوقت الذي يمر دون خبر يقلق العميلة أكثر من التأخير نفسه. موعد واضح وصادق، ثم متابعة عند حلول الموعد، يعيدان الثقة."];
+var b=document.querySelectorAll('#close .cl-c button'),r=document.getElementById('clr');
+b.forEach(function(x){x.addEventListener('click',function(){b.forEach(function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});r.textContent=T[x.dataset.k]})})})();
+</script>
+
+</main>
+
+<footer><div class="wrap">نسايم أحمد الحويطي · خريجة علوم الحاسب · ضباء · صفحة تعريف تفاعلية</div></footer>
+
+<style>
+
+/* ===== v10: agency-grade visual system ===== */
+:root{--violet:#20404F;--coral:#247D88;--lime:#C9E86A;--cyan:#58C7C7}
+html{scroll-behavior:smooth}
+body{background:#fffaf7}
+section{scroll-margin-top:78px}
+.topbar{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.hero{min-height:690px}
+.hero:after{width:170px;height:170px;filter:blur(0);opacity:.65}
+.hero-visual{filter:saturate(1.08)}
+.hero-visual img{min-height:360px;object-fit:cover}
+.hero .eyebrow{box-shadow:0 7px 18px rgba(36,125,136,.1)}
+.hero h1{max-width:13ch}
+.hero h1 em{background:linear-gradient(100deg,#247D88,#20404F);background-clip:text;-webkit-background-clip:text;color:transparent}
+#who{position:relative;overflow:hidden}
+#who:after{content:"✳";position:absolute;left:3%;bottom:4%;font-size:clamp(5rem,12vw,10rem);color:rgba(112,72,200,.09);transform:rotate(-18deg);pointer-events:none}
+#lab-skills{background:linear-gradient(130deg,#173544,#382c70 62%,#20404F);color:#fff;overflow:hidden}
+#lab-skills .display{color:#fff}
+#lab-skills .lead{color:#e4e3f7}
+#lab-skills .eyebrow{background:#ffffff1c;color:#CDEFF2}
+.skill-orbit{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;align-items:stretch;margin-top:30px}
+.skill-feature{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:clamp(22px,4vw,38px);border-radius:28px;background:linear-gradient(145deg,#58C7C7,#2E8B9A 52%,#247D88);color:#fff;box-shadow:0 22px 55px rgba(0,0,0,.18);min-height:330px}
+.skill-feature:after{content:"✳";position:absolute;left:-18px;bottom:-70px;font-size:14rem;color:#ffffff20;line-height:1}
+.skill-icon{font-size:2.4rem;width:64px;height:64px;display:grid;place-items:center;border-radius:20px;background:#ffffff25;border:1px solid #ffffff55}
+.skill-kicker{font-size:.85rem;font-weight:800;letter-spacing:.04em;color:#ffe6ee}
+.skill-feature h3{font-family:var(--display);font-size:clamp(1.6rem,3vw,2.3rem);margin:6px 0 10px;color:#fff}
+.skill-feature p{color:#fff;max-width:34em;line-height:1.85}
+.skill-stamp{position:absolute;left:22px;top:16px;font-family:var(--display);font-size:5rem;font-weight:800;color:#ffffff25;transform:rotate(-12deg)}
+.skill-mini-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.skill-mini{position:relative;min-height:155px;padding:20px;border-radius:22px;background:#ffffff12;border:1px solid #ffffff25;backdrop-filter:blur(8px);transition:transform .25s,background .25s,border-color .25s}
+.skill-mini:hover{transform:translateY(-5px);background:#ffffff20;border-color:#ffffff70}
+.skill-mini h3{font-family:var(--display);font-size:1.1rem;color:#fff;margin:8px 0 3px}
+.skill-mini p{font-size:.92rem;color:#e4e3f7;line-height:1.7}
+.mini-icon{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#ffffff1e;color:#D6F3F5;font-weight:800;font-size:1.2rem}
+.skill-footnote{margin-top:16px;color:#d6d5ed;font-size:.88rem}
+#carry{background:linear-gradient(140deg,#fff0e8,#f3eaff 55%,#e9f7f5)}
+.tile{border:1px solid rgba(112,72,200,.1)}
+.tile .n{display:inline-grid;place-items:center;min-width:42px;height:42px;padding:0 8px;border-radius:14px;background:linear-gradient(135deg,#ffe0ea,#eee5ff);font-size:1.35rem}
+#close{position:relative;overflow:hidden}
+#close:before,#close:after{content:"";position:absolute;border:1px solid #ffffff24;border-radius:50%;pointer-events:none}
+#close:before{width:360px;height:360px;top:-210px;left:-110px}
+#close:after{width:220px;height:220px;bottom:-150px;right:-60px}
+#close .quote{max-width:24em}
+footer{background:#20404F}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@media(max-width:900px){.skill-orbit{grid-template-columns:1fr}.skill-feature{min-height:260px}}
+@media(max-width:600px){.skill-mini-grid{grid-template-columns:1fr 1fr}.skill-mini{padding:15px;min-height:170px}.skill-mini p{font-size:.86rem}.hero-visual img{min-height:230px}}
+@media(prefers-reduced-motion:reduce){.hero:before,.hero:after,.hero-visual img{animation:none!important}}
+
+</style>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var ICONS = {
+    eye: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 24c5-9 12-14 20-14s15 5 20 14c-5 9-12 14-20 14S9 33 4 24z"/><circle cx="24" cy="24" r="6"/></svg>',
+    ear: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 24a16 16 0 0 1 32 0"/><path d="M14 24a10 10 0 0 1 20 0"/><path d="M20 24a4 4 0 0 1 8 0"/><path d="M24 28v10"/></svg>',
+    tune: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h32M8 24h32M8 36h32"/><circle cx="16" cy="12" r="4" fill="var(--card)"/><circle cx="32" cy="24" r="4" fill="var(--card)"/><circle cx="20" cy="36" r="4" fill="var(--card)"/></svg>',
+    ripple: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="4" fill="currentColor"/><circle cx="24" cy="24" r="11"/><circle cx="24" cy="24" r="19" opacity=".55"/></svg>'
+  };
+
+  /* ---------------- 1) four interactive cards ---------------- */
+  function initWay() {
+    var list = $('#wayList'); if (!list) return;
+    var items = $$('.way-item', list);
+    var grid = document.createElement('div'); grid.className = 'way-grid';
+    var cells = [], btns = [];
+    items.forEach(function (it, i) {
+      var title = $('h3', it).textContent.trim();
+      var cell = document.createElement('div'); cell.className = 'way-cell';
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'way-card'; btn.id = 'wc' + i;
+      btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'wp' + i);
+      btn.innerHTML = '<span class="num" aria-hidden="true">' + ['١','٢','٣','٤'][i] + '</span>' +
+        '<span class="t">' + title + '</span><span class="tog" aria-hidden="true"></span>' +
+        '<span class="ico">' + (ICONS[it.getAttribute('data-icon')] || '') + '</span>' +
+        '<span class="d">' + it.getAttribute('data-teaser') + '</span>';
+      var panel = document.createElement('div'); panel.className = 'way-panel'; panel.id = 'wp' + i;
+      panel.setAttribute('role', 'region'); panel.setAttribute('aria-labelledby', 'wc' + i);
+      var inner = document.createElement('div'); inner.className = 'way-inner';
+      var body = document.createElement('div'); body.className = 'way-body';
+      body.innerHTML = $('.way-body', it).innerHTML;
+      inner.appendChild(body); panel.appendChild(inner);
+      cell.appendChild(btn); cell.appendChild(panel);
+      grid.appendChild(cell); cells.push(cell); btns.push(btn);
+    });
+    list.parentNode.insertBefore(grid, list.nextSibling);
+    var hint = document.createElement('p'); hint.className = 'hint';
+    hint.textContent = 'اضغط على البطاقة المفتوحة مرة أخرى لإغلاقها، أو اضغط Esc.';
+    grid.parentNode.insertBefore(hint, grid.nextSibling);
+
+    function setOpen(idx, open) {
+      cells.forEach(function (c, j) {
+        var on = open && j === idx;
+        c.classList.toggle('open', on);
+        btns[j].setAttribute('aria-expanded', on ? 'true' : 'false');
+      });
+    }
+    btns.forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        setOpen(i, b.getAttribute('aria-expanded') !== 'true');
+      });
+    });
+    grid.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        var open = btns.filter(function (b) { return b.getAttribute('aria-expanded') === 'true'; })[0];
+        if (open) { setOpen(-1, false); open.focus(); }
+      }
+    });
+  }
+
+  /* ---------------- 2) trust rings ---------------- */
+  function initTrust() {
+    var mount = $('#ringsMount'); if (!mount) return;
+    var STEPS = [
+      { chip: 'طالباتي', cap: 'أبدأ من حيث أنا: أُدرّس وأُصغي.' },
+      { chip: 'طلاب لم أدرّسهم', cap: 'يرجعون إليّ حين يحدث موقف أو مشكلة، ويسألون: كيف نتصرف؟' },
+      { chip: 'أعضاء هيئة التدريس', cap: 'كان بعض أعضاء هيئة التدريس يرجعون إليّ ويستشيرونني في مواقف مختلفة.' },
+      { chip: 'القيادات والإدارة', cap: 'امتدت الاستشارات إلى رئيسة القسم ووكيلة الجامعة وأشخاص من الإدارة، رغم أنني كنت أصغر سنًا من كثير منهم.' }
+    ];
+    var R = [34, 76, 118, 160], cx = 170, cy = 170;
+    var svg = '<svg class="rings-svg" viewBox="0 0 340 340" role="img" aria-label="أربع دوائر تتسع تدريجيًا حول نقطة مركزية، تمثل اتساع دائرة الثقة">';
+    for (var i = R.length - 1; i >= 0; i--) svg += '<circle class="ring" data-i="' + i + '" cx="' + cx + '" cy="' + cy + '" r="' + R[i] + '"/>';
+    svg += '<circle class="rcore" cx="' + cx + '" cy="' + cy + '" r="9"/>';
+    svg += '</svg>';
+    var chips = '<div class="chipbar" role="group" aria-label="اختر دائرة">';
+    STEPS.forEach(function (s, k) {
+      chips += '<button type="button" data-k="' + k + '" aria-pressed="' + (k === 0 ? 'true' : 'false') + '">' + s.chip + '</button>';
+    });
+    chips += '</div><p class="ring-cap" aria-live="polite"></p>';
+    mount.innerHTML = svg + chips;
+    var rings = $$('.ring', mount), btns = $$('.chipbar button', mount), cap = $('.ring-cap', mount);
+    function sel(k) {
+      rings.forEach(function (r) {
+        var i = +r.getAttribute('data-i');
+        r.classList.toggle('on', i <= k);
+        r.classList.toggle('cur', i === k);
+      });
+      btns.forEach(function (b, j) { b.setAttribute('aria-pressed', j === k ? 'true' : 'false'); });
+      cap.textContent = STEPS[k].cap;
+    }
+    btns.forEach(function (b, k) { b.addEventListener('click', function () { sel(k); }); });
+    sel(0);
+  }
+
+  /* ---------------- 3) the journey lab ---------------- */
+  var NODES = [
+    { name: 'الإعلان', full: 'إعلان على وسائل التواصل', mood: 4, feel: 'فضول', what: 'رأت إعلانًا لهدية تناسب صديقتها، فنقرت عليه.', detail: 'تحتاج الهدية قبل نهاية الأسبوع.', pain: false },
+    { name: 'المنتج', full: 'صفحة المنتج', mood: 5, feel: 'إعجاب', what: 'أعجبتها الصور والتقييمات، وقرأت الوصف كاملًا.', detail: 'لم تجد في الصفحة موعد التوصيل، فقرّرت أن تتأكد منه لاحقًا.', pain: false },
+    { name: 'السلة', full: 'سلة التسوق', mood: 4, feel: 'اطمئنان', what: 'أضافت المنتج إلى السلة وتابعت.', detail: 'راجعت الإجمالي مرتين قبل أن تنتقل إلى الدفع.', pain: false },
+    { name: 'الدفع', full: 'صفحة الدفع', mood: 2, feel: 'انزعاج', what: 'ملأت النموذج الطويل خطوة بعد خطوة.', detail: 'لم يظهر موعد التوصيل إلا بعد إدخال العنوان كاملًا، وكان بعد الموعد الذي تريده.', pain: true },
+    { name: 'المغادرة', full: 'المغادرة', mood: 1, feel: 'خيبة', what: 'أغلقت الصفحة بعد أن رأت الموعد.', detail: 'لم تصلها أي رسالة تسألها عمّا حدث.', pain: false }
+  ];
+  var AFTER = [4, 5, 5, 4, 5];
+  var MOODC = { 1: 'var(--m1)', 2: 'var(--m2)', 3: 'var(--m3)', 4: 'var(--m4)', 5: 'var(--m5)' };
+  var OUT = {
+    record: { t: 'سجّلتَها كرقم.', b: 'ارتفع عدّاد المغادرين واحدًا، ولا يزال السؤال بلا جواب: لماذا غادرت؟ إن بقي السبب، فستغادر العميلة التالية من النقطة نفسها.', why: 'الأرقام تقول لك ما حدث، ولا تقول لك لماذا.' },
+    discount: { t: 'أرسلتَ لها خصمًا.', b: 'ربما تعود، وربما لا. وإن عادت فقد عالجتَ ما ظننتَه السبب لا ما حدث فعلًا، وقد يتعوّد العملاء الانتظار حتى يصلهم خصم.', why: 'علاج سريع لمرض لم نشخّصه بعد، وقد يكلّف أكثر مما يوفّر.' },
+    investigate: { t: 'فتحتَ رحلتها.', b: 'اخترتَ الفضول قبل الحل. لننظر أين تغيّر شعورها.', why: 'السؤال الأهم ليس «كم غادر؟» بل «أين تغيّر الشعور؟».' }
+  };
+
+  function initLab() {
+    var mount = $('#labMount'); if (!mount) return;
+    var W = 600, X0 = 540, DX = 120;
+    function px(i) { return X0 - DX * i; }
+    function py(m) { return 130 - (m - 1) * 25; }
+    var ptsNow = NODES.map(function (n, i) { return px(i) + ',' + py(n.mood); }).join(' ');
+    var ptsAfter = AFTER.map(function (m, i) { return px(i) + ',' + py(m); }).join(' ');
+
+    var chart = '<svg class="chart" viewBox="0 0 600 170" role="img" aria-label="منحنى شعور ليلى عبر محطات الرحلة الخمس: يرتفع ثم ينخفض عند الدفع">';
+    for (var m = 1; m <= 5; m++) chart += '<line class="gl" x1="20" x2="580" y1="' + py(m) + '" y2="' + py(m) + '"/>';
+    chart += '<text class="lvl" x="8" y="' + (py(5) - 8) + '">راضية</text><text class="lvl" x="8" y="' + (py(1) + 20) + '">منزعجة</text>';
+    chart += '<polyline class="curve2" id="curveAfter" points="' + ptsAfter + '"/>';
+    chart += '<polyline class="curve" points="' + ptsNow + '"/>';
+    NODES.forEach(function (n, i) {
+      chart += '<circle class="ptring" id="ring' + i + '" cx="' + px(i) + '" cy="' + py(n.mood) + '" r="15"/>';
+      chart += '<circle class="pt" cx="' + px(i) + '" cy="' + py(n.mood) + '" r="9" fill="' + MOODC[n.mood] + '"/>';
+      if (n.pain) chart += '<text class="painflag" x="' + px(i) + '" y="' + (py(n.mood) + 30) + '">نقطة تعثر</text>';
+    });
+    chart += '</svg>';
+
+    var nodes = '<div class="nodes" role="group" aria-label="محطات الرحلة">';
+    NODES.forEach(function (n, i) {
+      nodes += '<button type="button" class="node' + (n.pain ? ' pain' : '') + '" data-i="' + i + '" aria-pressed="false"><span class="ck" aria-hidden="true"></span>' + n.name + '</button>';
+    });
+    nodes += '</div>';
+
+    mount.innerHTML =
+      '<div class="lab-wrap">' +
+        '<div class="lab-top"><span class="ttl"><span class="dot"></span>لوحة تحليل رحلة العميل</span><small>محاكاة تعليمية · شخصية افتراضية</small></div>' +
+        '<div class="lab-body">' +
+          '<div class="persona"><div class="avatar" aria-hidden="true">ل</div><p><b>ليلى</b> تشتري هدية لصديقتها من متجر إلكتروني.<br>تحتاج الهدية قبل نهاية الأسبوع.</p></div>' +
+          '<div class="alert" role="status"><div class="row"><span aria-hidden="true">⚠️</span><div><strong>تنبيه من اللوحة:</strong> ليلى وصلت إلى صفحة الدفع ثم غادرت دون إتمام الطلب.' +
+            '<div class="num-only">ما تعرفه الأرقام الآن: «غادرت عند الدفع». هذا كل شيء.</div></div></div></div>' +
+          '<p class="q">ماذا ستفعل؟</p>' +
+          '<div class="choices" role="group" aria-label="خيارات التعامل مع الموقف">' +
+            '<button type="button" class="choice" data-c="record" aria-pressed="false"><b>أسجّلها ضمن المغادرين</b><span>وأنتقل إلى غيرها.</span></button>' +
+            '<button type="button" class="choice" data-c="discount" aria-pressed="false"><b>أرسل لها خصمًا فورًا</b><span>لعلها تعود.</span></button>' +
+            '<button type="button" class="choice" data-c="investigate" aria-pressed="false"><b>أفتح رحلتها لأفهم</b><span>أين ولماذا توقفت؟</span></button>' +
+          '</div>' +
+          '<div class="result" id="result" hidden aria-live="polite"></div>' +
+          '<div class="journey" id="journey" hidden>' +
+            '<h3 id="jh" tabindex="-1">رحلة ليلى</h3>' +
+            '<p class="jsub">اضغط على كل محطة لترى ما حدث. بعض المحطات تُخفي تفصيلة.</p>' +
+            '<div class="dash">' +
+              '<div class="chartbox">' + chart + nodes +
+                '<div class="legend"><span><i></i>شعورها الآن</span><span id="legAfter" hidden><i class="d"></i>تصوّر بعد التحسين</span></div>' +
+              '</div>' +
+              '<div class="detail" id="detail" aria-live="polite"><p class="ph">اختر محطة من الرحلة لترى ما حدث فيها، وكيف تغيّر شعور ليلى.</p></div>' +
+            '</div>' +
+            '<p class="progress" id="progress">محطات فحصتَها: 0 من 5</p>' +
+            '<div class="opp" id="opp"><h4>فرصة التحسين</h4><p class="lock">تظهر هنا حين تصل إلى نقطة التعثر. افحص محطة الدفع.</p></div>' +
+          '</div>' +
+          '<div class="reset"><button type="button" id="reset" hidden>ابدأ من جديد</button></div>' +
+        '</div>' +
+      '</div>' +
+      '<p class="sim-note">المشهد والشخصية افتراضيان للتوضيح، ولا تمثّلان بيانات حقيقية.</p>';
+
+    var choiceBtns = $$('.choice', mount), result = $('#result', mount), journey = $('#journey', mount),
+        nodeBtns = $$('.node', mount), detail = $('#detail', mount), progress = $('#progress', mount),
+        opp = $('#opp', mount), reset = $('#reset', mount), curveAfter = $('#curveAfter', mount), legAfter = $('#legAfter', mount),
+        jh = $('#jh', mount);
+    var seen = {}, opened = false, improved = false, unlocked = false;
+
+    function esc(s) { return s; }
+    function showResult(key) {
+      var o = OUT[key];
+      var html = '<h4>' + o.t + '</h4><p>' + o.b + '</p><p class="why"><b>التفكير وراء القرار:</b> ' + o.why + '</p>';
+      if (key !== 'investigate' && !opened) html += '<button type="button" class="btn primary" id="openJ">افتح رحلتها لترى ما لم تقله الأرقام</button>';
+      result.innerHTML = html; result.hidden = false;
+      var oj = $('#openJ', result); if (oj) oj.addEventListener('click', function () { openJourney(true); });
+    }
+    function openJourney(focus) {
+      opened = true; journey.hidden = false; reset.hidden = false;
+      var oj = $('#openJ', result); if (oj) oj.remove();
+      if (focus) {
+        jh.focus({ preventScroll: true });
+        journey.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      }
+    }
+    function pick(key) {
+      choiceBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-c') === key ? 'true' : 'false'); });
+      showResult(key);
+      if (key === 'investigate') openJourney(true);
+    }
+    function selectNode(i) {
+      var n = NODES[i]; seen[i] = true;
+      nodeBtns.forEach(function (b, j) {
+        b.setAttribute('aria-pressed', j === i ? 'true' : 'false');
+        b.classList.toggle('seen', !!seen[j]);
+        var r = $('#ring' + j, mount); if (r) r.classList.toggle('sel', j === i);
+      });
+      detail.innerHTML =
+        '<h4>' + n.full + (n.pain ? '<span class="tag-pain">نقطة تعثر</span>' : '') + '</h4>' +
+        '<span class="mood" style="background:' + MOODC[n.mood] + '">الشعور: ' + n.feel + '</span>' +
+        '<p>' + n.what + '</p>' +
+        '<p class="tf"><b>تفصيلة</b>' + n.detail + '</p>';
+      var count = Object.keys(seen).length;
+      progress.textContent = 'محطات فحصتَها: ' + count + ' من 5';
+      if (n.pain && !unlocked) unlock();
+    }
+    function unlock() {
+      unlocked = true; opp.classList.add('unlocked');
+      opp.innerHTML =
+        '<h4>فرصة التحسين: ما الذي لم تقله الأرقام؟</h4>' +
+        '<p>ليلى لم تغادر لأن المنتج لم يعجبها أو لأن السعر مرتفع. كانت تحتاج الهدية قبل نهاية الأسبوع، ولم تعرف موعد التوصيل إلا في آخر خطوة، بعد أن ملأت العنوان كاملًا، وكان متأخرًا. <b>التفصيلة التي لا يلاحظها الجميع كانت في صفحة المنتج: الموعد لم يكن ظاهرًا.</b></p>' +
+        '<ol><li>إظهار موعد التوصيل المتوقع في صفحة المنتج.</li><li>تقصير نموذج الدفع.</li><li>رسالة متابعة تسأل: «ما الذي أوقفك؟» بدل خصم عشوائي.</li></ol>' +
+        '<button type="button" class="btn" id="apply" aria-pressed="false">تخيّل الرحلة بعد التحسين</button>' +
+        '<p class="cap" id="cap" hidden>تصوّر توضيحي، لا نتيجة حقيقية: حين يعرف العميل الموعد مبكرًا، قد يبقى شعوره مرتفعًا حتى إتمام الطلب.</p>' +
+        '<p style="margin-top:12px;font-weight:600;color:var(--ink)">التحسين الحقيقي يبدأ حين نسأل «لماذا؟» قبل أن نسأل «كم؟».</p>';
+      var ap = $('#apply', opp), cp = $('#cap', opp);
+      ap.addEventListener('click', function () {
+        improved = !improved;
+        ap.setAttribute('aria-pressed', improved ? 'true' : 'false');
+        ap.textContent = improved ? 'العودة إلى الرحلة الأصلية' : 'تخيّل الرحلة بعد التحسين';
+        curveAfter.classList.toggle('on', improved); legAfter.hidden = !improved; cp.hidden = !improved;
+      });
+    }
+    function doReset() {
+      seen = {}; opened = false; improved = false; unlocked = false;
+      choiceBtns.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      result.hidden = true; result.innerHTML = ''; journey.hidden = true; reset.hidden = true;
+      nodeBtns.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); b.classList.remove('seen'); });
+      $$('.ptring', mount).forEach(function (r) { r.classList.remove('sel'); });
+      curveAfter.classList.remove('on'); legAfter.hidden = true;
+      detail.innerHTML = '<p class="ph">اختر محطة من الرحلة لترى ما حدث فيها، وكيف تغيّر شعور ليلى.</p>';
+      progress.textContent = 'محطات فحصتَها: 0 من 5';
+      opp.classList.remove('unlocked');
+      opp.innerHTML = '<h4>فرصة التحسين</h4><p class="lock">تظهر هنا حين تصل إلى نقطة التعثر. افحص محطة الدفع.</p>';
+      var top = $('.lab-wrap', mount); if (top) top.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
+    choiceBtns.forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-c')); }); });
+    nodeBtns.forEach(function (b, i) { b.addEventListener('click', function () { selectNode(i); }); });
+    reset.addEventListener('click', doReset);
+  }
+
+  function boot() {
+    if (document.documentElement.dataset.interactiveReady === 'true') return;
+    var ok = true;
+    [initWay, initTrust, initLab].forEach(function (init) {
+      try { init(); } catch (err) { ok = false; console.error('تعذر تهيئة جزء تفاعلي:', err); }
+    });
+    if (ok) {
+      document.documentElement.classList.add('js');
+      document.documentElement.dataset.interactiveReady = 'true';
+    } else {
+      document.documentElement.classList.remove('js');
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
+  else boot();
+})();
+</script>
+</body>
+</html>
